@@ -1,0 +1,10 @@
+name: verify
+on: [push, pull_request]
+jobs:
+  clean-runner:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 --version && uname -a
+      - run: bash run_all.sh
+      - run: cat evidence/harness.log evidence/SHA256SUMS
