@@ -1,0 +1,9 @@
+case=correct-hybrid ek_bytes=1184 ct_bytes=1088 session_key_sha256=b46190776c774e108e381b1f2f5968f6e4319053fe481f57bcecee6d1cf9556f result=ACCEPT hybrid
+case=classical-only-fallback advertised_hybrid=True mlkem_share=absent result=REJECT fallback
+case=ciphertext-tamper result=REJECT key-confirmation-mismatch
+case=transcript-mismatch result=REJECT transcript-mismatch
+result case=ciphertext-tamper final=REJECT key-confirmation-mismatch expected=REJECT key-confirmation-mismatch
+result case=classical-only-fallback final=REJECT fallback expected=REJECT fallback
+result case=correct-hybrid final=ACCEPT hybrid expected=ACCEPT hybrid
+result case=transcript-mismatch final=REJECT transcript-mismatch expected=REJECT transcript-mismatch
+harness=PASS
